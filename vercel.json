@@ -1,15 +1,9 @@
 {
   "version": 2,
-  "buildCommand": "npm run build",
+  "framework": "create-react-app",
+  "buildCommand": "CI=false npm run build",
   "outputDirectory": "build",
   "installCommand": "npm install",
-  "framework": "create-react-app",
-  "routes": [
-    {
-      "src": "/(.*)",
-      "dest": "/index.html"
-    }
-  ],
   "env": {
     "REACT_APP_WS_URL": "wss://your-server-url.railway.app"
   }

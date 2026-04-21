@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gray-50 text-gray-900;
+  }
+}
+
+@layer components {
+  .glass-effect {
+    @apply bg-white/80 backdrop-blur-md border border-gray-200/50;
+  }
+  
+  .chart-container {
+    @apply relative w-full h-full min-h-[200px];
+  }
+  
+  .stat-card {
+    @apply glass-effect rounded-xl p-6 shadow-lg hover:shadow-xl transition-shadow duration-300;
+  }
+  
+  .pulse-dot {
+    @apply w-2 h-2 bg-green-500 rounded-full animate-pulse;
+  }
+}

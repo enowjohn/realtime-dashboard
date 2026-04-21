@@ -1,8 +1,14 @@
 import React, { useState, useEffect } from 'react';
+import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import { Activity, TrendingUp, Users, DollarSign, Wifi, WifiOff } from 'lucide-react';
 import Header from './components/Header';
 import StatsGrid from './components/StatsGrid';
 import ChartSection from './components/ChartSection';
+import Overview from './pages/Overview';
+import Analytics from './pages/Analytics';
+import Reports from './pages/Reports';
+import Settings from './pages/Settings';
+import Profile from './pages/Profile';
 import { useWebSocket } from './hooks/useWebSocket';
 import { useDataProcessor } from './hooks/useDataProcessor';
 
@@ -23,37 +29,21 @@ function App() {
   }, [realtimeData, updateData]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
-      <Header />
-      
-      <main className="container mx-auto px-4 py-6 max-w-7xl">
-        {/* Connection Status */}
-        <div className="mb-6 flex items-center justify-between">
-          <h2 className="text-2xl font-bold text-gray-800">Real-Time Analytics Dashboard</h2>
-          <div className="flex items-center space-x-2">
-            {isConnected ? (
-              <>
-                <div className="pulse-dot"></div>
-                <span className="text-sm text-green-600 font-medium">Connected</span>
-                <Wifi className="w-4 h-4 text-green-600" />
-              </>
-            ) : (
-              <>
-                <div className="w-2 h-2 bg-red-500 rounded-full"></div>
-                <span className="text-sm text-red-600 font-medium">Disconnected</span>
-                <WifiOff className="w-4 h-4 text-red-600" />
-              </>
-            )}
-          </div>
-        </div>
-
-        {/* Stats Grid */}
-        <StatsGrid data={processedData} />
-
-        {/* Charts Section */}
-        <ChartSection data={processedData} />
-      </main>
-    </div>
+    <Router>
+      <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
+        <Header isConnected={isConnected} />
+        
+        <main className="container mx-auto px-4 py-6 max-w-7xl">
+          <Routes>
+            <Route path="/" element={<Overview data={processedData} />} />
+            <Route path="/analytics" element={<Analytics data={processedData} />} />
+            <Route path="/reports" element={<Reports data={processedData} />} />
+            <Route path="/settings" element={<Settings />} />
+            <Route path="/profile" element={<Profile />} />
+          </Routes>
+        </main>
+      </div>
+    </Router>
   );
 }
 

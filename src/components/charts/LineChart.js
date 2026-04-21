@@ -29,7 +29,7 @@ const LineChart = memo(({ data }) => {
     datasets: [
       {
         label: 'Revenue',
-        data: data.map(item => item.value) || [12000, 19000, 15000, 25000, 22000, 30000],
+        data: data.map(item => item.value) || [12000, 14500, 13500, 16500, 15200, 18000],
         borderColor: 'rgb(59, 130, 246)',
         backgroundColor: 'rgba(59, 130, 246, 0.1)',
         tension: 0.4,
@@ -75,13 +75,15 @@ const LineChart = memo(({ data }) => {
         }
       },
       y: {
+        beginAtZero: true,
+        max: 25000,
         grid: {
           color: 'rgba(0, 0, 0, 0.05)'
         },
         ticks: {
           color: '#6b7280',
           callback: function(value) {
-            return '$' + value.toLocaleString();
+            return '$' + (value / 1000).toFixed(0) + 'k';
           }
         }
       }

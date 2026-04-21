@@ -15,7 +15,7 @@ const generateRealtimeData = () => {
 
   return {
     timestamp: now.toISOString(),
-    revenue: Math.floor(Math.random() * 50000) + 100000,
+    revenue: Math.floor(Math.random() * 20000) + 80000,
     revenueChange: parseFloat(((Math.random() * 20) - 10).toFixed(1)),
     activeUsers: Math.floor(Math.random() * 5000) + 5000,
     usersChange: parseFloat(((Math.random() * 15) - 5).toFixed(1)),
@@ -25,7 +25,7 @@ const generateRealtimeData = () => {
     loadChange: parseFloat(((Math.random() * 10) - 5).toFixed(1)),
     revenueData: timeLabels.map(time => ({
       time,
-      value: Math.floor(Math.random() * 20000) + 10000
+      value: Math.floor(Math.random() * 10000) + 12000
     })),
     userActivity: [
       { category: 'Desktop', value: Math.floor(Math.random() * 1000) + 1000 },
